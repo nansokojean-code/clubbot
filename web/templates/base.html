@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }} · Ophelia Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="v5-body">
+<div class="v5-shell">
+  <aside class="v5-sidebar">
+    <a class="v5-brand" href="/dashboard">
+      <img class="v5-brand-logo" src="/static/ophelia-logo.png" alt="Ophelia Logo">
+      <div class="v5-brand-copy"><strong>Ophelia Manager</strong><span>Management Panel</span></div>
+    </a>
+    <div class="v5-nav-label">HAUPTMENÜ</div>
+    <nav class="v5-nav">
+      <a class="{{ 'active' if active=='dashboard' else '' }}" href="/dashboard">⌂ <span>Dashboard</span></a>
+      <a class="{{ 'active' if active=='systemcheck' else '' }}" href="/systemcheck">♡ <span>Systemprüfung</span></a>
+      <a class="{{ 'active' if active=='panels' else '' }}" href="/panels">⌘ <span>Setup-Studio</span></a>
+      <a class="{{ 'active' if active=='members' else '' }}" href="/members">♟ <span>Mitglieder</span></a>
+      <a class="{{ 'active' if active=='ranks' else '' }}" href="/ranks">≡ <span>Ränge</span></a>
+      <a class="{{ 'active' if active=='aufstellung' else '' }}" href="/aufstellung">◉ <span>Aufstellung</span></a>
+      <a href="/tutorial?manual=1">? <span>Hilfe & Tutorial</span></a>
+    </nav>
+    <div class="v5-nav-label">MODULE</div>
+    <nav class="v5-nav v5-module-nav">
+      {% for p in nav_panels %}
+      <a class="{{ 'active' if active==('module:' ~ p.panel_key) else '' }}" href="/module/{{p.panel_key}}"><span class="module-dot"></span><span>{{p.label}}</span></a>
+      {% endfor %}
+    </nav>
+    {% if user.role == 'owner' %}
+    <div class="v5-nav-label">OWNER</div>
+    <nav class="v5-nav">
+      <a class="{{ 'active' if active=='users' else '' }}" href="/users">♙ <span>Benutzer</span></a>
+      <a class="{{ 'active' if active=='settings' else '' }}" href="/settings">⚙ <span>Einstellungen</span></a>
+      {% if guild_id %}<a href="/servers">◫ <span>Server wechseln</span></a>{% endif %}
+    </nav>
+    {% endif %}
+    <div class="v5-side-spacer"></div>
+    <div class="v5-side-status"><span class="dot {{ 'on' if online else 'off' }}"></span><div><b>Bot {{ 'Online' if online else 'Offline' }}</b><small>{{ guild_name }}</small></div></div>
+  </aside>
+
+  <section class="v5-workspace">
+    <header class="v5-topbar">
+      <div class="v5-toplinks">
+        <a class="{{ 'active' if active=='dashboard' else '' }}" href="/dashboard">Dashboard</a>
+        <a class="{{ 'active' if active=='panels' else '' }}" href="/panels">Setup-Studio</a>
+        <a class="{{ 'active' if active=='content' else '' }}" href="/content">Inhalte</a>
+        <a class="{{ 'active' if active=='members' else '' }}" href="/members">Mitglieder</a>
+      </div>
+      <div class="v5-userbar"><span class="online-mini">● {{ 'Bot Online' if online else 'Bot Offline' }}</span><div class="v5-user-avatar">{{ user.username[0]|upper }}</div><div><b>{{user.username}}</b><small>{{user.role|title}}</small></div><form method="post" action="/logout"><button title="Abmelden" class="icon-logout">↪</button></form></div>
+    </header>
+    <main class="v5-main">
+      <div class="v5-page-head"><div><h1>{{ page_title }}</h1><p>{{ page_subtitle }}</p></div></div>
+      {% block content %}{% endblock %}
+    </main>
+  </section>
+</div>
+</body>
+</html>

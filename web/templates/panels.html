@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><div class="card-head"><div><span class="eyebrow">UNIVERSAL STUDIO</span><h2>Neues /setup erstellen</h2><p class="muted">Eigene Discord-Nachrichten erstellen. Danach erscheint das Setup direkt im Studio.</p></div></div>
+<form class="form-grid" method="post" action="/builder/create"><input name="label" placeholder="Name, z. B. Partnerschaften" required><input name="title" placeholder="Discord-Titel" required><input name="color_hex" type="color" value="#5865F2"><input name="footer_text" placeholder="Footer"><textarea class="span-2" name="description" rows="3" placeholder="Beschreibung"></textarea><button class="btn">Setup erstellen</button></form></div>
+
+<div class="panel-grid studio-grid">{% for p in builder_panels %}<article class="panel-card studio-card" id="panel-{{p.panel_key}}"><div class="panel-card-head"><div><b>{{p.label}}</b><span>/setup {{p.panel_key}}</span></div><span class="badge">{{'BOT-MODUL' if p.source=='bot' else 'EIGENES SETUP'}}</span></div>
+<details><summary>Studio öffnen</summary>
+<div class="studio-editor" data-studio data-panel="{{p.id}}">
+<div class="studio-controls">
+<form method="post" action="/builder/update" class="studio-main-form">
+<input type="hidden" name="panel_id" value="{{p.id}}">
+<div class="form-grid"><div><label>Name</label><input data-preview="name" name="label" value="{{p.label}}"></div><div><label>Darstellung</label><select data-preview="messageType" name="message_type"><option value="embed" {{'selected' if p.message_type=='embed' else ''}}>Embed / Karte</option><option value="plain" {{'selected' if p.message_type=='plain' else ''}}>Normale Nachricht</option></select></div></div>
+<label>Text oberhalb der Nachricht</label><textarea data-preview="content" name="content_text" rows="2">{{p.content_text}}</textarea>
+<div class="form-grid"><div><label>Titel</label><input data-preview="title" name="title_override" value="{{p.effective_title}}" placeholder="{{p.label}}"></div><div><label>Farbe</label><input data-preview="color" type="color" name="color_hex" value="{{p.effective_color or '#5865F2'}}"></div></div>
+<label>Beschreibung</label><textarea data-preview="description" name="description_override" rows="5">{{p.effective_description}}</textarea>
+<div class="form-grid"><div><label>Footer</label><input data-preview="footer" name="footer_text" value="{{p.effective_footer}}"></div><div><label>Layout</label><select data-preview="layout" name="layout"><option value="embed" {{'selected' if p.layout=='embed' else ''}}>Standard</option><option value="compact" {{'selected' if p.layout=='compact' else ''}}>Kompakt</option><option value="table" {{'selected' if p.layout=='table' else ''}}>Tabelle</option><option value="image" {{'selected' if p.layout=='image' else ''}}>Bild-Fokus</option></select></div></div>
+{% if p.source=='bot' %}<div class="bot-data-note">✓ Echte Daten aus dem Bot geladen. Änderungen hier überschreiben die aktuelle Darstellung.</div>{% endif %}
+<hr><h3>Automatisierung</h3><div class="form-grid"><div><label>Uhrzeit</label><input type="time" name="schedule_time" value="{{p.schedule_time}}"></div><div><label>Zielkanal</label><select name="schedule_channel_id"><option value="">Kein Kanal</option>{% for c in channels %}<option value="{{c.id}}" {{'selected' if p.schedule_channel_id==c.id else ''}}># {{c.name}}</option>{% endfor %}</select></div></div>
+<label class="checkline"><input type="checkbox" name="auto_send" {{'checked' if p.auto_send else ''}}> Automatisch senden</label>
+<div class="day-pills">{% for n,l in [('0','Mo'),('1','Di'),('2','Mi'),('3','Do'),('4','Fr'),('5','Sa'),('6','So')] %}<label><input type="checkbox" name="schedule_days" value="{{n}}" {{'checked' if n in (p.schedule_days or '').split(',') else ''}}><span>{{l}}</span></label>{% endfor %}</div>
+<button class="btn full" style="margin-top:14px">Änderungen speichern</button></form>
+
+<hr><h3>Bilder vom PC</h3><p class="muted">PNG, JPG, WEBP oder GIF bis 8 MB. Nach dem Auswählen siehst du das Bild sofort rechts in der Vorschau.</p>
+<div class="upload-grid">
+<form method="post" action="/builder/upload" enctype="multipart/form-data" class="upload-card"><input type="hidden" name="panel_id" value="{{p.id}}"><input type="hidden" name="kind" value="image"><label>Großes Bild</label><input data-preview-file="image" type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required><button class="btn small">Bild speichern</button></form>
+<form method="post" action="/builder/upload" enctype="multipart/form-data" class="upload-card"><input type="hidden" name="panel_id" value="{{p.id}}"><input type="hidden" name="kind" value="thumbnail"><label>Thumbnail</label><input data-preview-file="thumbnail" type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required><button class="btn small">Thumbnail speichern</button></form>
+</div>
+
+{% if p.source=='bot' and buttons_by.get(p.panel_key) %}<hr><h3>Discord-Buttons</h3><p class="muted">Text, Farbe und Sichtbarkeit der echten Bot-Buttons bearbeiten.</p><div class="button-config-list">{% for b in buttons_by.get(p.panel_key,[]) %}<form method="post" action="/builder/button/update" class="button-config-row"><input type="hidden" name="panel_key" value="{{p.panel_key}}"><input type="hidden" name="button_key" value="{{b.button_key}}"><div><b>{{b.button_key}}</b><small>echter Discord-Button</small></div><input name="label" value="{{b.label}}"><select name="style"><option value="primary" {{'selected' if b.style=='primary' else ''}}>Blau</option><option value="secondary" {{'selected' if b.style=='secondary' else ''}}>Grau</option><option value="success" {{'selected' if b.style=='success' else ''}}>Grün</option><option value="danger" {{'selected' if b.style=='danger' else ''}}>Rot</option></select><label class="checkline compact"><input type="checkbox" name="enabled" {{'checked' if b.enabled else ''}}> Aktiv</label><button class="btn small">Speichern</button></form>{% endfor %}</div>{% endif %}
+{% if p.source=='bot' %}<form method="post" action="/builder/reset-overrides"><input type="hidden" name="panel_id" value="{{p.id}}"><button class="btn ghost small" type="submit">Darstellung auf Bot-Original zurücksetzen</button></form>{% endif %}
+{% if p.source=='custom' %}<hr><h3>Embed-Felder</h3>{% for f in fields_by.get(p.panel_key,[]) %}<div class="mini-list preview-field-source" data-name="{{f.name|e}}" data-value="{{f.value|e}}"><div><span><b>{{f.name}}</b><br>{{f.value}}</span><form method="post" action="/builder/field/delete"><input type="hidden" name="field_id" value="{{f.id}}"><button class="btn danger small">Löschen</button></form></div></div>{% endfor %}
+<form method="post" action="/builder/field/add"><input type="hidden" name="panel_key" value="{{p.panel_key}}"><div class="form-grid"><input name="name" placeholder="Feldname" required><input name="value" placeholder="Inhalt"><label class="checkline"><input type="checkbox" name="inline" value="1"> Nebeneinander</label></div><button class="btn small">Feld hinzufügen</button></form>
+<hr><h3>Buttons / Links</h3>{% for a in actions_by.get(p.panel_key,[]) %}<div class="mini-list preview-button-source" data-label="{{a.label|e}}"><div><span><b>{{a.label}}</b><br>{{a.action_type}} · {{a.action_value}}</span><form method="post" action="/builder/action/delete"><input type="hidden" name="action_id" value="{{a.id}}"><button class="btn danger small">Löschen</button></form></div></div>{% endfor %}
+<form method="post" action="/builder/action/add"><input type="hidden" name="panel_key" value="{{p.panel_key}}"><div class="form-grid"><input name="label" placeholder="Button-Text" required><select name="action_type"><option value="url">Link öffnen</option></select><input class="span-2" name="action_value" placeholder="https://..." required></div><button class="btn small">Button hinzufügen</button></form>{% endif %}
+<hr><form method="post" action="/builder/publish" class="inline-form"><input type="hidden" name="panel_id" value="{{p.id}}"><select name="channel_id" required><option value="">Discord-Kanal…</option>{% for c in channels %}<option value="{{c.id}}"># {{c.name}}</option>{% endfor %}</select><button class="btn">Jetzt posten</button></form>
+{% if p.source=='custom' %}<form method="post" action="/builder/delete" style="margin-top:8px"><input type="hidden" name="panel_id" value="{{p.id}}"><button class="btn danger small">Setup löschen</button></form>{% else %}<p class="muted" style="margin-top:12px">Bot-Modul: Funktion und Daten bleiben erhalten. Hier passt du die Darstellung, Bilder und Automatisierung an.</p>{% endif %}
+{% if p.source=='bot' %}<div class="preview-source-hidden" hidden>{% for f in p.live_fields %}<span class="preview-field-source" data-name="{{f.name|e}}" data-value="{{f.value|e}}"></span>{% endfor %}{% for b in buttons_by.get(p.panel_key,[]) %}{% if b.enabled %}<span class="preview-button-source" data-label="{{b.label|e}}"></span>{% endif %}{% endfor %}</div>{% endif %}
+</div>
+
+<aside class="studio-preview-wrap"><div class="preview-sticky"><div class="preview-head"><b>Live-Vorschau</b><span>Discord</span></div><div class="discord-preview">
+<div class="discord-message"><div class="discord-avatar">C</div><div class="discord-body"><div class="discord-author">ClubBot <span>APP</span></div><div class="preview-content"></div><div class="discord-embed"><div class="preview-thumb-wrap"><img class="preview-thumb" {% if p.thumbnail_path %}src="{{p.thumbnail_path|replace('data/uploads/','/uploads/')}}"{% elif p.live_thumbnail_url %}src="{{p.live_thumbnail_url}}"{% endif %}></div><h3 class="preview-title">{{p.effective_title or p.label}}</h3><div class="preview-description">{{p.effective_description}}</div><div class="preview-fields"></div><img class="preview-image" {% if p.image_path %}src="{{p.image_path|replace('data/uploads/','/uploads/')}}"{% elif p.live_image_url %}src="{{p.live_image_url}}"{% endif %}><div class="preview-footer">{{p.effective_footer}}</div></div><div class="preview-buttons"></div></div></div>
+</div><p class="muted preview-note">Die Vorschau reagiert sofort auf deine Eingaben. Speichern sendet noch nichts an Discord.</p></div></aside>
+</div>
+</details></article>{% endfor %}</div>
+
+<script>
+function studioInit(root){
+  const q=(n)=>root.querySelector('[data-preview="'+n+'"]');
+  const title=root.querySelector('.preview-title'), desc=root.querySelector('.preview-description'), content=root.querySelector('.preview-content'), footer=root.querySelector('.preview-footer'), embed=root.querySelector('.discord-embed');
+  const image=root.querySelector('.preview-image'), thumb=root.querySelector('.preview-thumb'), fields=root.querySelector('.preview-fields'), buttons=root.querySelector('.preview-buttons');
+  function update(){
+    const name=q('name')?.value||'Setup'; title.textContent=q('title')?.value||name; desc.textContent=q('description')?.value||''; content.textContent=q('content')?.value||''; footer.textContent=q('footer')?.value||'';
+    const col=q('color')?.value||'#5865F2'; embed.style.borderLeftColor=col;
+    const plain=q('messageType')?.value==='plain'; embed.style.display=plain?'none':'block';
+    fields.innerHTML=''; root.querySelectorAll('.preview-field-source').forEach(el=>{const d=document.createElement('div');d.className='preview-field';d.innerHTML='<b>'+escapeHtml(el.dataset.name||'')+'</b><span>'+escapeHtml(el.dataset.value||'')+'</span>';fields.appendChild(d)});
+    buttons.innerHTML=''; root.querySelectorAll('.preview-button-source').forEach(el=>{const b=document.createElement('button');b.type='button';b.textContent=el.dataset.label||'Button';buttons.appendChild(b)});
+  }
+  root.querySelectorAll('[data-preview]').forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update)});
+  root.querySelectorAll('[data-preview-file]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f);const target=inp.dataset.previewFile==='thumbnail'?thumb:image;target.src=url;target.style.display='block'}));
+  update();
+}
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+document.querySelectorAll('[data-studio]').forEach(studioInit);
+</script>
+{% endblock %}

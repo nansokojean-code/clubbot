@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+{% if request.query_params.get('ok') %}<div class="alert success">{{request.query_params.get('ok')}}</div>{% endif %}{% if request.query_params.get('error') %}<div class="alert error">{{request.query_params.get('error')}}</div>{% endif %}
+<div class="grid-3"><div class="card"><span class="eyebrow">DISCORD</span><h2>{{guild_name}}</h2><p class="muted">Guild-ID</p><code>{{guild_id}}</code></div><div class="card"><span class="eyebrow">BOT</span><h2>{{bot_name}}</h2><p class="muted">Verbindungsstatus: {{'online' if online else 'offline'}}</p></div><div class="card"><span class="eyebrow">WEB</span><h2>Port {{web_port}}</h2><p class="muted">Aktuelles Panel</p></div></div>
+<div class="grid-2">
+  <div class="card"><span class="eyebrow">BOT-DATEN</span><h2>Vorhandene Daten übernehmen</h2><p class="muted">Wenn deine alten Infos, Aufstellung, Sanktionen, Lager usw. in einer älteren <code>clubbot.db</code> liegen, kannst du diese Datei hier auswählen. Web-Login und Passwörter werden dabei nicht importiert.</p><form method="post" action="/settings/import-db" enctype="multipart/form-data"><label>Alte clubbot.db auswählen</label><input type="file" name="db_file" accept=".db,.sqlite,.sqlite3" required><button class="btn">Bot-Daten importieren</button></form></div>
+  <div class="card"><span class="eyebrow">SICHERHEIT</span><h2>.env bleibt lokal</h2><p class="muted">Discord-Token und Startpasswort werden im Dashboard niemals angezeigt. Lade die <code>.env</code> auch nicht irgendwo öffentlich hoch.</p></div>
+</div>
+{% endblock %}

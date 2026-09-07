@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tutorial · Ophelia Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="tutorial-body">
+  <div class="tutorial-bg"></div>
+  <section class="tutorial-modal" id="tutorialModal">
+    <div class="tutorial-progress" id="tutorialProgress">
+      <button class="t-step-dot active" data-go="0"><b>1</b><span>Willkommen</span></button>
+      <i></i><button class="t-step-dot" data-go="1"><b>2</b><span>Serverauswahl</span></button>
+      <i></i><button class="t-step-dot" data-go="2"><b>3</b><span>Dashboard</span></button>
+      <i></i><button class="t-step-dot" data-go="3"><b>4</b><span>Module</span></button>
+      <i></i><button class="t-step-dot" data-go="4"><b>5</b><span>Rechte</span></button>
+      <i></i><button class="t-step-dot" data-go="5"><b>6</b><span>Fertig</span></button>
+    </div>
+
+    <div class="tutorial-pages">
+      <article class="tutorial-page active">
+        <div class="tutorial-copy">
+          <div class="t-kicker">SCHRITT 1 VON 6</div>
+          <h1>Willkommen bei <em>Ophelia Manager!</em></h1>
+          <p>In diesem kurzen Tutorial zeigen wir dir, wie du die Website nutzt. Danach kannst du Server, Mitglieder, Panels und Bot-Funktionen direkt über das Dashboard verwalten.</p>
+          <div class="tutorial-feature"><span>▣</span><div><b>Schritt für Schritt erklärt</b><small>Mit Bildern und einfachen Anleitungen.</small></div></div>
+          <div class="tutorial-feature"><span>⚡</span><div><b>Alle wichtigen Funktionen</b><small>Von Memberliste bis Sanktionen und Lager.</small></div></div>
+          <div class="tutorial-feature"><span>♡</span><div><b>Jederzeit erneut öffnen</b><small>Links über „Hilfe & Tutorial“.</small></div></div>
+        </div>
+        <div class="tutorial-visual image"><img src="/static/tutorial-overview.png" alt="Ophelia Manager Tutorial Vorschau"></div>
+      </article>
+
+      <article class="tutorial-page">
+        <div class="tutorial-copy"><div class="t-kicker">SCHRITT 2 VON 6</div><h1>Wähle deinen <em>Discord-Server</em></h1><p>Als Owner wählst du zuerst den Server aus, den du bearbeiten möchtest. Änderungen gelten immer nur für den ausgewählten Server.</p><div class="t-tip"><b>Wichtig</b><span>Bearbeitest du „Server von Jean“, wird dadurch kein anderer Discord-Server verändert.</span></div></div>
+        <div class="tutorial-visual mock"><div class="mini-head"><img src="/static/ophelia-logo.png"><span>Server auswählen</span></div><div class="mini-server"><div class="mini-server-icon">O</div><div><b>{{ guild_name }}</b><small>Bot aktiv · Server verbunden</small></div><button>Verwalten</button></div><div class="mini-server muted"><div class="mini-server-icon">2</div><div><b>Weiterer Server</b><small>Eigene getrennte Einstellungen</small></div><button>Verwalten</button></div></div>
+      </article>
+
+      <article class="tutorial-page">
+        <div class="tutorial-copy"><div class="t-kicker">SCHRITT 3 VON 6</div><h1>Dein <em>Dashboard</em></h1><p>Hier findest du den Bot-Status, Serverdaten, Mitgliederzahlen und Schnellaktionen. Über die linke Navigation wechselst du in die einzelnen Bereiche.</p><div class="t-tip"><b>Schnellzugriff</b><span>Mitglieder, Aufstellung, Sanktionen und Lager erreichst du direkt vom Dashboard.</span></div></div>
+        <div class="tutorial-visual mock dashboard-mock"><div class="mini-metrics"><div><strong>126</strong><span>Mitglieder</span></div><div><strong>35</strong><span>Channels</span></div><div><strong>12</strong><span>Rollen</span></div><div class="green"><strong>Online</strong><span>Bot Status</span></div></div><div class="mini-panel"><b>Schnellaktionen</b><div class="mini-actions"><span>Memberliste</span><span>Aufstellung</span><span>Sanktionen</span><span>Lager</span></div></div></div>
+      </article>
+
+      <article class="tutorial-page">
+        <div class="tutorial-copy"><div class="t-kicker">SCHRITT 4 VON 6</div><h1>Module & <em>Live-Vorschau</em></h1><p>Jedes Bot-Modul hat seinen eigenen Editor. Texte, Farben, Bilder, Buttons und weitere Optionen können geändert werden. Rechts siehst du vor dem Speichern eine Vorschau.</p><div class="t-tip"><b>Bestehende Bot-Funktionen bleiben erhalten</b><span>Zum Beispiel Sanktionen, Blacklist, Routen oder Aufstellung funktionieren weiter wie im Discord-Bot.</span></div></div>
+        <div class="tutorial-visual mock editor-mock"><div class="mini-form"><label>Titel<input value="Rangsystem" readonly></label><label>Beschreibung<textarea readonly>Hier stehen die aktuellen Daten aus deinem Bot.</textarea></label><label>Bild<input value="Datei vom PC auswählen" readonly></label><button>Änderungen speichern</button></div><div class="mini-discord"><small>LIVE-VORSCHAU</small><div class="mini-embed"><b>Rangsystem</b><p>Hier stehen die aktuellen Daten aus deinem Bot.</p><div class="fake-button">Button</div></div></div></div>
+      </article>
+
+      <article class="tutorial-page">
+        <div class="tutorial-copy"><div class="t-kicker">SCHRITT 5 VON 6</div><h1>Buttons & <em>Rollenrechte</em></h1><p>Bei Buttons kannst du festlegen, welche Discord-Rollen sie verwenden dürfen. So kann zum Beispiel ein Leadership-Button ausschließlich von bestimmten Rollen genutzt werden.</p><div class="t-tip"><b>Mehrere Rollen möglich</b><span>Du kannst eine, mehrere oder – wenn gewünscht – alle Rollen zulassen.</span></div></div>
+        <div class="tutorial-visual mock permissions-mock"><div class="perm-card"><div><b>Button: Sanktion eintragen</b><small>Aktion bleibt mit dem Bot verbunden</small></div><label>Erlaubte Rollen<select multiple><option selected>Leadership</option><option selected>Rang 12 – OG</option><option>Rang 11 – Consigliere</option><option>Member</option></select></label><div class="perm-status">✓ Nur ausgewählte Rollen dürfen diesen Button nutzen</div></div></div>
+      </article>
+
+      <article class="tutorial-page">
+        <div class="tutorial-copy"><div class="t-kicker">SCHRITT 6 VON 6</div><h1>Du bist <em>startklar!</em></h1><p>Das Tutorial ist abgeschlossen. Du kannst es später jederzeit über „Hilfe & Tutorial“ erneut öffnen.</p><div class="tutorial-feature"><span>✓</span><div><b>Server auswählen</b><small>Jeder Server bleibt getrennt.</small></div></div><div class="tutorial-feature"><span>✓</span><div><b>Module bearbeiten</b><small>Mit Vorschau, Bildern und Buttons.</small></div></div><div class="tutorial-feature"><span>✓</span><div><b>Änderungen speichern</b><small>Danach wird nur der ausgewählte Server aktualisiert.</small></div></div></div>
+        <div class="tutorial-visual finish"><img src="/static/ophelia-logo.png" alt="Ophelia Logo"><h2>Ophelia Manager</h2><p>Dein Bot. Dein Dashboard.</p></div>
+      </article>
+    </div>
+
+    <footer class="tutorial-footer">
+      <label class="tutorial-check"><input type="checkbox" id="dontShow" checked> Dieses Tutorial beim nächsten Login nicht mehr automatisch anzeigen</label>
+      <div class="tutorial-buttons"><form method="post" action="/tutorial/complete"><button class="t-skip" type="submit">Überspringen</button></form><button class="t-back" id="backBtn" type="button">Zurück</button><button class="t-next" id="nextBtn" type="button">Weiter →</button><form id="finishForm" method="post" action="/tutorial/complete" hidden><button type="submit">Fertig</button></form></div>
+    </footer>
+  </section>
+<script>
+(function(){
+  const pages=[...document.querySelectorAll('.tutorial-page')], dots=[...document.querySelectorAll('.t-step-dot')];
+  const next=document.getElementById('nextBtn'), back=document.getElementById('backBtn'), finish=document.getElementById('finishForm');
+  let idx=0;
+  function render(){
+    pages.forEach((p,i)=>p.classList.toggle('active',i===idx));
+    dots.forEach((d,i)=>{d.classList.toggle('active',i===idx);d.classList.toggle('done',i<idx)});
+    back.style.visibility=idx===0?'hidden':'visible';
+    next.textContent=idx===pages.length-1?'Los geht’s →':'Weiter →';
+  }
+  next.onclick=()=>{ if(idx<pages.length-1){idx++;render()} else {finish.querySelector('button').click()} };
+  back.onclick=()=>{if(idx>0){idx--;render()}};
+  dots.forEach((d,i)=>d.onclick=()=>{idx=i;render()});
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight') next.click(); if(e.key==='ArrowLeft') back.click();});
+  render();
+})();
+</script>
+</body></html>

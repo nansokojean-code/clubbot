@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero-card">
+  <div class="hero-title"><div class="hero-icon logo"><img src="/static/ophelia-logo.png" alt="Ophelia"></div><div><h2>Willkommen zurück, {{user.username|title}}!</h2><p>Hier ist die aktuelle Übersicht deines Clubs.</p></div></div>
+  <div class="metric-row">
+    <div class="metric"><span>👥</span><strong>{{member_count}}</strong><small>Mitglieder</small></div>
+    <div class="metric"><span>●</span><strong>{{online_count}}</strong><small>Online</small></div>
+    <div class="metric"><span>▣</span><strong>{{channel_count}}</strong><small>Channels</small></div>
+    <div class="metric"><span>◆</span><strong>{{role_count}}</strong><small>Rollen</small></div>
+    <div class="metric"><span>🤖</span><strong>{{bot_count}}</strong><small>Bots</small></div>
+  </div>
+</section>
+
+<div class="dash-grid top">
+  <section class="dash-card quick"><div class="dash-head"><h3>Schnellaktionen</h3></div><div class="quick-actions">
+    <a href="/panels">➤ <span><b>Setup bearbeiten</b><small>Discord-Panel öffnen</small></span></a>
+    <a href="/aufstellung">◉ <span><b>Aufstellung</b><small>Member verschieben</small></span></a>
+    <a href="/members">♟ <span><b>Mitglieder verwalten</b><small>Ränge & Status</small></span></a>
+    <a href="/content">▤ <span><b>Inhalte bearbeiten</b><small>Regeln, Infos, Katalog</small></span></a>
+  </div></section>
+  <section class="dash-card activity"><div class="dash-head"><h3>Letzte Aktivitäten</h3></div>{% if activity %}<div class="activity-list">{% for a in activity %}<div><i>{{a.icon}}</i><span><b>{{a.title}}</b><small>{{a.text}}</small></span><time>{{a.time}}</time></div>{% endfor %}</div>{% else %}<p class="empty">Noch keine Aktivität in der Datenbank.</p>{% endif %}</section>
+  <section class="dash-card bot-health"><div class="dash-head"><h3>Bot-Status</h3></div><div class="health-online">● {{ 'Online' if online else 'Offline' }}</div><dl><dt>Latenz</dt><dd>{{latency_ms}} ms</dd><dt>Uptime</dt><dd>{{uptime}}</dd><dt>Web-Panels</dt><dd>{{panel_count}}</dd><dt>Web-Nutzer</dt><dd>{{user_count}}</dd></dl></section>
+</div>
+
+<div class="dash-grid middle">
+  <section class="dash-card attendance"><div class="dash-head"><h3>Aktuelle Aufstellung</h3><a href="/aufstellung">Öffnen →</a></div><div class="attendance-bars"><div><span>Angemeldet</span><b>{{attendance_counts.angemeldet}}</b></div><div><span>Abgemeldet</span><b>{{attendance_counts.abgemeldet}}</b></div><div><span>Offen</span><b>{{attendance_counts.offen}}</b></div></div><small>{{staff_count}} Mitglieder mit erkanntem Rang.</small></section>
+  <section class="dash-card role-card"><div class="dash-head"><h3>Rollen-Verteilung</h3></div>{% if role_counts %}<div class="role-list">{% for r in role_counts %}<div><span>{{r.name}}</span><b>{{r.count}}</b></div>{% endfor %}</div>{% else %}<p class="empty">Noch keine Rollen geladen.</p>{% endif %}</section>
+  <section class="dash-card server-card-v5"><div class="dash-head"><h3>Server-Info</h3></div><dl><dt>Server</dt><dd>{{guild_name}}</dd><dt>Mitglieder</dt><dd>{{member_count}}</dd><dt>Channels</dt><dd>{{channel_count}}</dd><dt>Rollen</dt><dd>{{role_count}}</dd></dl></section>
+</div>
+
+<div class="dash-grid bottom">
+  <section class="dash-card system-card"><div class="dash-head"><h3>System-Status</h3></div><ul><li>✓ Bot verbunden <b>OK</b></li><li>✓ Datenbank verbunden <b>OK</b></li><li>✓ Discord Server <b>{{ 'OK' if guild_id else 'FEHLT' }}</b></li><li>✓ Setup-Studio <b>{{panel_count}} Module</b></li></ul></section>
+  <section class="dash-card notice-card"><div class="dash-head"><h3>Wichtige Hinweise</h3></div><ul><li>⚠ {{sanctions}} aktive Sanktion(en)</li><li>▤ {{catalog_count}} Katalog-Einträge</li><li>▣ {{inventory_count}} Lagerartikel</li><li>◉ {{attendance_counts.offen}} offene Aufstellungsplätze</li></ul></section>
+  <section class="dash-card links-card"><div class="dash-head"><h3>Direkt öffnen</h3></div><a href="/panels">Setup-Studio →</a><a href="/content">Regeln & Infos →</a><a href="/members">Mitglieder →</a><a href="/settings">Einstellungen →</a></section>
+</div>
+{% endblock %}
