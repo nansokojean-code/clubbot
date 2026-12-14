@@ -1,0 +1,42 @@
+{
+  "_info": "9-1-1 Bobby Nash | LOVE ME edit. Times: out_* = Position im fertigen Edit (s), src_in = Quellzeit in Datei 1 (s). cx/cy = Bildmittelpunkt des 9:16-Ausschnitts als Anteil der aktiven Bildflaeche (1050x592 ab x=116). z0->z1 = Zoom Anfang->Ende. speed <1 = Zeitlupe (Bewegungsinterpolation). dlg = Originalton in dB (null = stumm).",
+  "music_end": 24.95,
+  "total": 28.4,
+  "blacks": [[0.0, 0.23], [3.95, 4.30], [6.90, 7.27], [9.80, 10.20]],
+  "clips": [
+    {"id": 1,  "phase": 1, "out": [0.23, 1.40],  "src_in": 0.40,   "speed": 1.0,  "cx": 0.62, "cy": 0.45, "z": [1.10, 1.18], "grade": "base", "ev": 0.25, "dlg": -8,  "trans_in": "flash",    "label": "Einsatz im Labor: Feuerwehrmann mit Atemschutz, Helm 118 (Person hinter Maske nicht eindeutig)"},
+    {"id": 2,  "phase": 1, "out": [1.40, 3.27],  "src_in": 28.03,  "speed": 1.0,  "cx": 0.67, "cy": 0.45, "z": [1.00, 1.07], "grade": "base", "ev": 0.30, "dlg": -3,  "trans_in": "cut",      "mask": true, "label": "Bobby ohne Maske hinter der Scheibe, spricht (Abschied)"},
+    {"id": 3,  "phase": 1, "out": [3.27, 3.95],  "src_in": 31.20,  "speed": 1.0,  "cx": 0.45, "cy": 0.45, "z": [1.04, 1.09], "grade": "base", "ev": 0.20, "dlg": -6,  "trans_in": "cut",      "mask": true, "label": "Gegenueber mit Atemschutzmaske (vermutlich Buck) - Reaktion"},
+    {"id": 4,  "phase": 1, "out": [4.30, 5.55],  "src_in": 37.30,  "speed": 1.0,  "cx": 0.46, "cy": 0.45, "z": [1.00, 1.06], "grade": "base", "ev": 0.20, "dlg": -6,  "trans_in": "cut",      "mask": true, "label": "Maske nah (vermutlich Buck), Licht im Visier"},
+    {"id": 5,  "phase": 1, "out": [5.55, 6.90],  "src_in": 40.60,  "speed": 1.0,  "cx": 0.62, "cy": 0.45, "z": [1.02, 1.08], "grade": "base", "ev": 0.30, "dlg": -4,  "trans_in": "cut",      "mask": true, "label": "Bobby nah, Lichtreflexe der Maske in der Scheibe"},
+    {"id": 6,  "phase": 1, "out": [7.27, 8.74],  "src_in": 43.45,  "speed": 1.0,  "cx": 0.56, "cy": 0.45, "z": [1.00, 1.06], "grade": "base", "ev": 0.35, "dlg": -4,  "trans_in": "cut",      "mask": true, "label": "Bobby noch einmal allein"},
+    {"id": 7,  "phase": 1, "out": [8.74, 9.80],  "src_in": 48.85,  "speed": 1.0,  "cx": 0.57, "cy": 0.45, "z": [1.02, 1.10], "grade": "base", "ev": 0.20, "dlg": -6,  "trans_in": "cut",      "mask": true, "label": "Augen hinter der Maske (vermutlich Buck)"},
+    {"id": 8,  "phase": 2, "out": [10.20, 11.25],"src_in": 75.55,  "speed": 1.0,  "cx": 0.62, "cy": 0.42, "z": [1.30, 1.04], "zease": "out", "grade": "base", "ev": 0.20, "dlg": -10, "trans_in": "flash_zoom", "shake": 16, "chroma": true, "label": "Bobby, Gesicht im Licht - letzte Entscheidung (ME)"},
+    {"id": 9,  "phase": 2, "out": [11.25, 11.85],"src_in": 78.75,  "speed": 1.0,  "cx": 0.48, "cy": 0.40, "z": [1.10, 1.02], "zease": "out", "grade": "base", "ev": 0.45, "dlg": null,"trans_in": "pulse",    "label": "Einsatzjacke mit Schriftzug NASH"},
+    {"id": 10, "phase": 2, "out": [11.85, 12.54],"src_in": 84.00,  "speed": 1.0,  "cx": 0.49, "cy": 0.45, "z": [1.10, 1.02], "zease": "out", "grade": "base", "ev": 0.10, "dlg": null,"trans_in": "pulse",    "label": "Person im Schutzanzug, Reaktion"},
+    {"id": 11, "phase": 2, "out": [12.54, 13.20],"src_in": 88.25,  "speed": 1.0,  "cx": 0.67, "cy": 0.40, "z": [1.10, 1.02], "zease": "out", "grade": "cold", "ev": 0.65, "dlg": null,"trans_in": "pulse",    "label": "Mann bricht im Labor zusammen (Identitaet im Material nicht eindeutig)"},
+    {"id": 12, "phase": 2, "out": [13.20, 14.35],"src_in": 91.25,  "speed": 0.83, "cx": 0.46, "cy": 0.45, "z": [1.18, 1.04], "zease": "out", "grade": "cold", "ev": 0.25, "dlg": null,"trans_in": "zoomblur", "shake": 8, "label": "Funkenflug, Feuerwehrmann kauert (Zeitlupe)"},
+    {"id": 13, "phase": 2, "out": [14.35, 15.05],"src_in": 95.00,  "speed": 0.86, "cx": 0.46, "cy": 0.45, "z": [1.02, 1.10], "grade": "cold", "ev": 0.05, "dlg": null,"trans_in": "cut",      "label": "Person im Schutzanzug schliesst die Augen (Zeitlupe)"},
+    {"id": 14, "phase": 4, "out": [15.05, 15.45],"src_in": 98.40,  "speed": 1.0,  "cx": 0.50, "cy": 0.50, "z": [1.00, 1.04], "grade": "cold", "ev": 0.10, "dlg": null,"trans_in": "dark",     "label": "Kirche, Tuer oeffnet sich (Beerdigung, Ankunft)"},
+    {"id": 15, "phase": 4, "out": [15.45, 16.20],"src_in": 99.60,  "speed": 1.0,  "cx": 0.52, "cy": 0.50, "z": [1.08, 1.02], "grade": "cold", "ev": 0.00, "dlg": null,"trans_in": "flash",    "label": "Athena als Silhouette im hellen Kirchenportal"},
+    {"id": 16, "phase": 3, "out": [16.20, 17.74],"src_in": 104.00, "speed": 1.0,  "cx": 0.60, "cy": 0.42, "z": [1.10, 1.00], "grade": "cold", "ev": 0.55, "dlg": -12,"trans_in": "dissolve:0.30", "label": "Athena mit Sonnenbrille - Trauer"},
+    {"id": 17, "phase": 3, "out": [17.74, 19.25],"src_in": 109.30, "speed": 1.0,  "cx": 0.62, "cy": 0.42, "z": [1.10, 1.00], "grade": "cold", "ev": 0.10, "dlg": -12,"trans_in": "dissolve:0.25", "label": "Buck in Uniform"},
+    {"id": 18, "phase": 3, "out": [19.25, 20.43],"src_in": 114.40, "speed": 1.0,  "cx": 0.50, "cy": 0.42, "z": [1.08, 1.00], "grade": "cold", "ev": 0.10, "dlg": -12,"trans_in": "dissolve:0.25", "label": "Eddie (Kollege der 118)"},
+    {"id": 19, "phase": 3, "out": [20.43, 21.64],"src_in": 116.50, "speed": 1.0,  "cx": 0.44, "cy": 0.42, "z": [1.08, 1.00], "grade": "cold", "ev": 0.10, "dlg": -12,"trans_in": "dissolve:0.25", "label": "Chimney"},
+    {"id": 20, "phase": 3, "out": [21.64, 22.22],"src_in": 124.30, "speed": 1.0,  "cx": 0.55, "cy": 0.50, "z": [1.06, 1.00], "grade": "cold", "ev": 0.70, "dlg": null,"trans_in": "dissolve:0.20", "label": "Familie in der ersten Reihe: Athena, May, Harry"},
+    {"id": 21, "phase": 4, "out": [22.22, 22.80],"src_in": 133.85, "speed": 1.0,  "cx": 0.52, "cy": 0.50, "z": [1.04, 1.00], "grade": "funeral", "ev": 0.0, "dlg": null,"trans_in": "dark",   "label": "Sarg wird die Treppe heruntergetragen"},
+    {"id": 22, "phase": 4, "out": [22.80, 23.36],"src_in": 145.50, "speed": 1.0,  "cx": 0.55, "cy": 0.45, "z": [1.04, 1.00], "grade": "funeral", "ev": 0.05, "dlg": null,"trans_in": "dissolve:0.12", "label": "Die 118 salutiert"},
+    {"id": 23, "phase": 4, "out": [23.36, 23.92],"src_in": 154.00, "speed": 1.0,  "cx": 0.33, "cy": 0.45, "z": [1.04, 1.00], "grade": "funeral", "ev": 0.0, "dlg": null,"trans_in": "dissolve:0.12", "label": "Bobbys Captain-Helm (118) wird abgelegt"},
+    {"id": 24, "phase": 4, "out": [23.92, 24.95],"src_in": 156.40, "speed": 0.80, "cx": 0.32, "cy": 0.42, "z": [1.08, 1.00], "grade": "funeral", "ev": 0.0, "dlg": null,"trans_in": "dissolve:0.12", "label": "Athena bei der Beerdigung, nah (Zeitlupe)"},
+    {"id": 25, "phase": 4, "out": [24.95, 28.40],"src_in": 120.42, "speed": 0.60, "cx": 0.82, "cy": [0.36, 0.44], "z": [1.38, 1.12], "grade": "final", "ev": 0.10, "dlg": -14,"trans_in": "dissolve:0.50", "label": "Letztes Bild: Portraet von Bobby in Uniform am Altar (langsamer Zoom-out, Abblende)"}
+  ],
+  "texts": [
+    {"kind": "love", "text": "LOVE", "t": [1.40, 3.95], "width": 0.84, "y": 0.60, "mask": true,  "beats": [1.95, 2.53, 3.11, 3.72]},
+    {"kind": "love", "text": "LOVE", "t": [4.30, 6.90], "width": 0.94, "y": 0.58, "mask": true,  "beats": [4.92, 5.50, 6.08, 6.69]},
+    {"kind": "love", "text": "LOVE", "t": [7.27, 9.80], "width": 1.02, "y": 0.60, "mask": true,  "beats": [7.89, 8.50, 9.08, 9.68]},
+    {"kind": "me",   "text": "ME",   "t": [10.20, 11.25], "width": 0.80, "y": 0.52, "mask": false, "beats": [10.29, 10.89]},
+    {"kind": "final","text": "LOVE ME", "t": [25.40, 28.40], "width": 0.90, "y": 0.60, "mask": false, "beats": []},
+    {"kind": "sub", "words": [["THE", 22.22, false], ["LAST", 22.80, false], ["ALARM", 23.36, true]], "end": 24.90},
+    {"kind": "sub", "words": [["CAPTAIN", 26.00, false], ["BOBBY", 26.30, false], ["NASH", 26.60, true]], "end": 28.40}
+  ]
+}
