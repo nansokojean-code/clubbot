@@ -230,7 +230,25 @@ def build_seq():
     return head + rest
 
 
-V4.SEQS['F'] = build_seq()
+NOTEXT = '--notext' in sys.argv
+EXT_SHOT = dict(E3=V('f3', cx=0.52, cy=0.50, z=[1.00, 1.06]), E2=V('f2', cx=0.50, cy=0.45, z=[1.00, 1.05]),
+                E1=V('f1', cx=0.40, cy=0.50, z=[1.06, 1.00]))
+
+
+def strip_text(seq):
+    """the same edit without any LOVE ME lettering: no typography, element compositions as plain shots"""
+    out = []
+    for it in seq:
+        it = dict(it)
+        if it['kind'] == 'ext':
+            it = dict(t=it['t'], kind='band', v=EXT_SHOT[it['ex']], trans=it.get('trans', 'cut'))
+        for k in ('typo', 'occ', 'shine'):
+            it.pop(k, None)
+        out.append(it)
+    return out
+
+
+V4.SEQS['F'] = strip_text(build_seq()) if NOTEXT else build_seq()
 V4.SEQS['D'] = [dict(t=list(SH[f'd{k}']['out']), kind='band',
                      v=V(f'd{k}', cx=0.62 if p['src'] < 100 else 0.5, cy=0.42,
                          z=[1.08, 1.14] if p['src'] < 100 else [1.0, 1.05]))
@@ -263,6 +281,7 @@ def main():
     ap.add_argument('--cache', required=True)
     ap.add_argument('--out')
     ap.add_argument('--master', action='store_true')
+    ap.add_argument('--notext', action='store_true', help='no LOVE ME lettering at all')
     ap.add_argument('--stills')
     ap.add_argument('--stilldir', default='.')
     a = ap.parse_args()
