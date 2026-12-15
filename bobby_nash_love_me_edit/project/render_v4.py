@@ -49,6 +49,15 @@ SHOTS = {
     's8':  dict(out=[11.25, 11.85], src=78.75, sp=1.0, look=('base', dict(gain=(1.04, 1.0, 0.95))), ev=0.45),
     's9':  dict(out=[11.85, 12.54], src=84.00, sp=1.0, look=('base', dict(gain=(1.02, 0.99, 0.99), sat=0.76)), ev=0.10),
     's10': dict(out=[12.54, 13.20], src=88.25, sp=1.0, look=('cold', dict()), ev=0.65),
+    's12': dict(out=[13.20, 14.35], src=91.25, sp=0.83, look=('cold', dict()), ev=0.25),
+    's13': dict(out=[14.35, 15.05], src=95.00, sp=0.86, look=('cold', dict(sat=0.70)), ev=0.05),
+    's14': dict(out=[15.05, 15.45], src=98.40, sp=1.0, look=('cold', dict()), ev=0.10),
+    's15': dict(out=[15.45, 16.20], src=99.60, sp=1.0, look=('cold', dict(gain=(1.04, 0.99, 0.96))), ev=0.0),
+    's16': dict(out=[16.20, 17.74], src=104.00, sp=1.0, look=('cold', dict(sat=0.72)), ev=0.55),
+    's17': dict(out=[17.74, 19.25], src=109.30, sp=1.0, look=('funeral', dict(gain=(1.05, 0.99, 0.95))), ev=0.25),
+    's18': dict(out=[19.25, 20.43], src=114.40, sp=1.0, look=('funeral', dict(gain=(1.05, 0.99, 0.95))), ev=0.25),
+    's19': dict(out=[20.43, 21.64], src=116.50, sp=1.0, look=('funeral', dict(gain=(1.05, 0.99, 0.95))), ev=0.25),
+    's20': dict(out=[21.64, 22.22], src=124.30, sp=1.0, look=('funeral', dict(sat=0.68)), ev=0.70),
     's21': dict(out=[22.22, 22.80], src=133.85, sp=1.0, look=('funeral', dict(sat=0.66)), ev=0.0),
     's22': dict(out=[22.80, 23.36], src=145.50, sp=1.0, look=('funeral', dict(gain=(1.06, 0.985, 0.94))), ev=0.08),
     's23': dict(out=[23.36, 23.92], src=154.00, sp=1.0, look=('funeral', dict(con=0.34)), ev=0.0),
@@ -655,6 +664,33 @@ def B_athena(t, ctx):
     return back, front
 
 
+def B_grief_athena(t, ctx):
+    """Athena in the church door: a tall, quiet LOVE fades in behind the band (only seen above / below it)"""
+    back, front = blank()
+    k = K.smooth((t - 15.45) / 0.6)
+    for i in range(4):
+        g = word('LOVE'[i], 300, 160 + i * 253, 0)[0]
+        g['sy'] = 3.4
+        g['y'] = H / 2 - 40 * (t - 15.45)
+        g['op'] = 0.42 * k
+        K.draw(back, g)
+    return back, front
+
+
+def B_grief_118(t, ctx):
+    """the 118 and the family: one letter of LOVE per person, the word builds up under the band"""
+    back, front = blank()
+    for i, t0 in enumerate([17.74, 19.25, 20.43, 21.64]):
+        if t < t0:
+            continue
+        k = K.smooth((t - t0) / 0.45)
+        g = word('LOVE'[i], 250, 200 + i * 227, 1790)[0]
+        g['y'] += (1 - k) * 60
+        g['op'] = 0.66 * k
+        K.draw(back, g)
+    return back, front
+
+
 def open_band(t):
     """the band opens to full screen on the drop and closes again on the next beat"""
     if t < 10.20:
@@ -688,6 +724,22 @@ SEQ_B = [
          typo=B_scatter, occ='band', mb=lambda t: True),
     dict(t=[12.54, 13.20], kind='band', v=V('s10', cx=0.62, cy=0.40, z=[1.12, 1.03], ease='out', pulse=12.54),
          typo=B_scatter, occ='band', mb=lambda t: True),
+    dict(t=[13.20, 14.35], kind='band', v=V('s12', cx=0.46, cy=0.45, z=[1.18, 1.04], ease='out'), trans='zoomblur'),
+    dict(t=[14.35, 15.05], kind='band', v=V('s13', cx=0.46, cy=0.45, z=[1.02, 1.10]),
+         band_h=lambda t: BAND_H - 110 * K.smooth((t - 14.35) / 0.70)),
+    dict(t=[15.05, 15.45], kind='band', v=V('s14', cx=0.50, cy=0.50, z=[1.00, 1.04]), trans='dark'),
+    dict(t=[15.45, 16.20], kind='band', v=V('s15', cx=0.52, cy=0.50, z=[1.08, 1.02]), trans='flash',
+         typo=B_grief_athena, occ='band'),
+    dict(t=[16.20, 17.74], kind='band', v=V('s16', cx=0.60, cy=0.42, z=[1.10, 1.00]), trans='dissolve:0.30', dof=True,
+         typo=B_grief_athena, occ='band'),
+    dict(t=[17.74, 19.25], kind='band', v=V('s17', cx=0.62, cy=0.42, z=[1.10, 1.00]), trans='dissolve:0.25',
+         typo=B_grief_118, occ='band'),
+    dict(t=[19.25, 20.43], kind='band', v=V('s18', cx=0.50, cy=0.42, z=[1.08, 1.00]), trans='dissolve:0.25',
+         typo=B_grief_118, occ='band'),
+    dict(t=[20.43, 21.64], kind='band', v=V('s19', cx=0.44, cy=0.42, z=[1.08, 1.00]), trans='dissolve:0.25',
+         typo=B_grief_118, occ='band'),
+    dict(t=[21.64, 22.22], kind='band', v=V('s20', cx=0.55, cy=0.50, z=[1.06, 1.00]), trans='dissolve:0.20',
+         typo=B_grief_118, occ='band'),
     dict(t=[22.22, 22.80], kind='band', v=V('s21', cx=0.50, cy=0.50, z=[1.06, 1.00]), trans='dark',
          title=('THE LAST ALARM', 22.22, 24.80, 560)),
     dict(t=[22.80, 23.36], kind='band', v=V('s22', cx=0.55, cy=0.45, z=[1.10, 1.04]), trans='dissolve:0.12'),
@@ -821,9 +873,9 @@ class Renderer:
     def zblur(self, idx, t):
         item = self.seq[idx]
         a = 0.0
-        if item.get('trans') == 'flash_zoom':
+        if item.get('trans') in ('flash_zoom', 'zoomblur'):
             a = max(a, 1 - (t - item['t'][0]) / 0.12)
-        if idx + 1 < len(self.seq) and self.seq[idx + 1].get('trans') == 'flash_zoom':
+        if idx + 1 < len(self.seq) and self.seq[idx + 1].get('trans') in ('flash_zoom', 'zoomblur'):
             a = max(a, 1 - (item['t'][1] - t) / 0.08)
         return min(max(a, 0), 1)
 
@@ -977,9 +1029,13 @@ def main():
     ap.add_argument('--source', required=True)
     ap.add_argument('--cache', required=True)
     ap.add_argument('--out')
+    ap.add_argument('--full', action='store_true', help='render the whole edit 0-28.4 s')
     ap.add_argument('--stills')
     ap.add_argument('--stilldir', default='.')
     a = ap.parse_args()
+    global SEGMENTS
+    if a.full:
+        SEGMENTS = [(0.0, 28.40)]
     r = Renderer(a.variant, a.source, a.cache)
     if a.stills:
         os.makedirs(a.stilldir, exist_ok=True)
