@@ -23,6 +23,7 @@ F = 'Montserrat-Black.ttf'
 CAP = K.cap_height(F, 1000) / 1000.0
 SQ = 1080                    # square picture band for E1 / E3
 SQ_Y0 = (H - SQ) // 2
+OPACITY_MUL = 1.0           # global letter opacity factor (the final edit makes them more transparent)
 
 V4.SHOTS['e1'] = dict(out=[0.0, 2.20], src=154.40, sp=0.55, look=('funeral', dict(sat=0.78, con=0.30)), ev=0.10)
 V4.SHOTS['e2'] = dict(out=[0.0, 2.40], src=98.35, sp=0.30, look=('cold', dict(sat=0.80, gain=(1.03, 0.99, 0.97))), ev=0.30)
@@ -66,6 +67,7 @@ def appear(t, t0, d=0.16):
 def integrate(x, a, occ=None, top=(1.0, 0.98, 0.95), bottom=(0.70, 0.72, 0.74), light=0.55, opacity=0.86,
               shadow=0.45, glow=0.30, shine=None, texture=0.55):
     """composite letter alpha `a` into x so the letters take the light, texture and shadow of the scene"""
+    opacity *= OPACITY_MUL
     if occ is not None:
         a = a * (1 - occ)
     if a.max() < 0.003:
