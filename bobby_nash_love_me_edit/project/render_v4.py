@@ -61,8 +61,11 @@ SHOTS = {
     's21': dict(out=[22.22, 22.80], src=133.85, sp=1.0, look=('funeral', dict(sat=0.66)), ev=0.0),
     's22': dict(out=[22.80, 23.36], src=145.50, sp=1.0, look=('funeral', dict(gain=(1.06, 0.985, 0.94))), ev=0.08),
     's23': dict(out=[23.36, 23.92], src=154.00, sp=1.0, look=('funeral', dict(con=0.34)), ev=0.0),
-    's24': dict(out=[23.92, 24.95], src=156.40, sp=0.80, look=('funeral', dict(sat=0.72)), ev=0.05),
+    's24': dict(out=[24.47, 24.95], src=156.45, sp=0.80, look=('funeral', dict(sat=0.72)), ev=0.05),
     's25': dict(out=[24.95, 28.40], src=120.42, sp=0.60, look=('final', dict(sat=0.70)), ev=0.15),
+    'f3':  dict(out=[0.00, 1.40], src=4.218, sp=0.79, look=('base', dict(gain=(1.06, 0.99, 0.93), con=0.32)), ev=0.30),
+    'f2':  dict(out=[15.05, 16.20], src=98.35, sp=0.62, look=('cold', dict(sat=0.80, gain=(1.03, 0.99, 0.97))), ev=0.30),
+    'f1':  dict(out=[23.36, 24.47], src=154.40, sp=0.55, look=('funeral', dict(sat=0.78, con=0.30)), ev=0.10),
     # longer takes for the split screens of variant C (same moments, held under the next shots)
     'cB':  dict(out=[1.40, 3.88], src=28.00, sp=0.78, look=('base', dict(gain=(1.03, 0.99, 0.97), sat=0.85)), ev=0.32),
     'cK':  dict(out=[1.40, 3.88], src=30.60, sp=0.90, look=('base', dict(gain=(1.05, 0.985, 0.95))), ev=0.22),
@@ -701,8 +704,7 @@ def open_band(t):
 
 
 SEQ_B = [
-    dict(t=[0.23, 1.40], kind='band', v=V('s1', cx=0.52, cy=0.50, z=[1.00, 1.06]), trans='flash',
-         typo=B_intro, occ='person', mb=lambda t: True),
+    dict(t=[0.23, 1.40], kind='ext', ex='E3', lt0=0.0, trans='flash'),
     dict(t=[1.40, 3.30], kind='band', v=V('s2a', cx=0.60, cy=0.45, z=[1.12, 1.18]), dof=True,
          typo=B_persp, occ='head', shine=[2.53]),
     dict(t=[3.30, 3.88], kind='band', v=V('s2b', cx=0.45, cy=0.50, z=[1.05, 1.10]), typo=B_wide),
@@ -727,9 +729,7 @@ SEQ_B = [
     dict(t=[13.20, 14.35], kind='band', v=V('s12', cx=0.46, cy=0.45, z=[1.18, 1.04], ease='out'), trans='zoomblur'),
     dict(t=[14.35, 15.05], kind='band', v=V('s13', cx=0.46, cy=0.45, z=[1.02, 1.10]),
          band_h=lambda t: BAND_H - 110 * K.smooth((t - 14.35) / 0.70)),
-    dict(t=[15.05, 15.45], kind='band', v=V('s14', cx=0.50, cy=0.50, z=[1.00, 1.04]), trans='dark'),
-    dict(t=[15.45, 16.20], kind='band', v=V('s15', cx=0.52, cy=0.50, z=[1.08, 1.02]), trans='flash',
-         typo=B_grief_athena, occ='band'),
+    dict(t=[15.05, 16.20], kind='ext', ex='E2', trans='dark'),
     dict(t=[16.20, 17.74], kind='band', v=V('s16', cx=0.60, cy=0.42, z=[1.10, 1.00]), trans='dissolve:0.30', dof=True,
          typo=B_grief_athena, occ='band'),
     dict(t=[17.74, 19.25], kind='band', v=V('s17', cx=0.62, cy=0.42, z=[1.10, 1.00]), trans='dissolve:0.25',
@@ -743,8 +743,8 @@ SEQ_B = [
     dict(t=[22.22, 22.80], kind='band', v=V('s21', cx=0.50, cy=0.50, z=[1.06, 1.00]), trans='dark',
          title=('THE LAST ALARM', 22.22, 24.80, 560)),
     dict(t=[22.80, 23.36], kind='band', v=V('s22', cx=0.55, cy=0.45, z=[1.10, 1.04]), trans='dissolve:0.12'),
-    dict(t=[23.36, 23.92], kind='band', v=V('s23', cx=0.40, cy=0.50, z=[1.10, 1.04]), trans='dissolve:0.12'),
-    dict(t=[23.92, 24.95], kind='band', v=V('s24', cx=0.40, cy=0.45, z=[1.25, 1.15]), trans='dissolve:0.12', dof=True,
+    dict(t=[23.36, 24.47], kind='ext', ex='E1', trans='dissolve:0.12'),
+    dict(t=[24.47, 24.95], kind='band', v=V('s24', cx=0.40, cy=0.45, z=[1.25, 1.15]), trans='dissolve:0.12', dof=True,
          typo=B_athena, occ='band'),
     dict(t=[24.95, 28.40], kind='band', v=V('s25', cx=0.72, cy=[0.30, 0.34], z=[1.80, 1.55]), trans='dissolve:0.50',
          typo=B_portrait, occ='band', shine=[26.5]),
@@ -851,6 +851,13 @@ SEQ_C = [
 
 SEQS = dict(A=SEQ_A, B=SEQ_B, C=SEQ_C)
 
+# element compositions (letters built from the picture, see examples_v5.py) at their places in the edit
+EXT_CFG = dict(
+    E3=dict(sid='f3', dur=1.40, beats=[0.23, 0.60, 0.98, 1.20], shine=1.22),   # lab door, local time = edit time
+    E2=dict(sid='f2', dur=1.15, beats=[0.00, 0.30, 0.58, 0.88], shine=0.92),   # church, from 15.05 s
+    E1=dict(sid='f1', dur=1.11, beats=[0.00, 0.28, 0.56, 0.84], shine=0.88),   # helmet, from 23.36 s
+)
+
 
 # ================================================================ frame assembly
 class Renderer:
@@ -860,12 +867,20 @@ class Renderer:
         self.src = Source(source, cache)
         self.masker = None
         self.trackers = {}
-        for item in self.seq:
+        self.exts = {}
+        for j, item in enumerate(self.seq):
+            if item['kind'] == 'ext':
+                import examples_v5 as EX
+                cfg = EXT_CFG[item['ex']]
+                self.exts[j] = EX.Example(item['ex'], self.src, cfg)
+                continue
             for v in self.views(item):
                 v['t0'], v['t1'] = item['t']
 
     @staticmethod
     def views(item):
+        if item['kind'] == 'ext':
+            return []
         if item['kind'] == 'split':
             return [p['v'] for p in item['panels']]
         return [item['v']]
@@ -882,6 +897,8 @@ class Renderer:
     def plate(self, idx, t):
         """picture layer of one item -> (x, region) region = where real picture is"""
         item = self.seq[idx]
+        if item['kind'] == 'ext':
+            return self.exts[idx].composite(t - item.get('lt0', item['t'][0]))
         zb = self.zblur(idx, t)
         if item['kind'] == 'full':
             x = sample(self.src, item['v'], t, W, H, zblur=zb)
@@ -1030,10 +1047,14 @@ def main():
     ap.add_argument('--cache', required=True)
     ap.add_argument('--out')
     ap.add_argument('--full', action='store_true', help='render the whole edit 0-28.4 s')
+    ap.add_argument('--nosubs', action='store_true')
+    ap.add_argument('--master', action='store_true', help='near-lossless intermediate (crf 6) for the 4K upscale')
     ap.add_argument('--stills')
     ap.add_argument('--stilldir', default='.')
     a = ap.parse_args()
     global SEGMENTS
+    if a.nosubs:
+        SUBS[:] = []
     if a.full:
         SEGMENTS = [(0.0, 28.40)]
     r = Renderer(a.variant, a.source, a.cache)
@@ -1045,7 +1066,7 @@ def main():
         ts = preview_times()
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
                               '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high',
-                              '-b:v', '25M', '-maxrate', '30M', '-bufsize', '50M', '-pix_fmt', 'yuv420p',
+                              *(['-crf', '6'] if a.master else ['-b:v', '25M', '-maxrate', '30M', '-bufsize', '50M']), '-pix_fmt', 'yuv420p',
                               '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
                               '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
         for n, t in enumerate(ts):

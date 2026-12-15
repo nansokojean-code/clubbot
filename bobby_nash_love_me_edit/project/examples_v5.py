@@ -33,6 +33,11 @@ for sid in ('e1', 'e2', 'e3'):
     s['preset'] = 'v5_' + sid
     R.PRESETS[s['preset']] = dict(R.PRESETS[base], **ov)
 
+DEFAULT = dict(
+    E1=dict(sid='e1', dur=2.20, beats=[0.00, 0.56, 1.12, 1.67], shine=1.85),
+    E2=dict(sid='e2', dur=2.40, beats=[0.05, 0.63, 1.25, 1.86], shine=2.00),
+    E3=dict(sid='e3', dur=2.10, beats=[0.23, 0.60, 0.98, 1.20], shine=1.45),
+)
 SONG = dict(E1=(22.80, 25.00), E2=(15.05, 17.45), E3=(0.0, 2.10))
 
 
@@ -100,8 +105,9 @@ def ellipse_mask(cx, cy, ax, ay, ang, feather=3.0):
 
 # ---------------------------------------------------------------- the three examples
 class Example:
-    def __init__(self, ex, src):
+    def __init__(self, ex, src, cfg=None):
         self.ex, self.src = ex, src
+        self.cfg = cfg or DEFAULT[ex]
         self.masker = None
         self.prev = None
         self.pts = None
@@ -110,7 +116,9 @@ class Example:
 
     # plate: square band with soft fill (E1, E3) or full frame (E2)
     def plate(self, sid, t, cx, cy, z):
-        view = dict(sid=sid, cx=cx, cy=cy, z=z, t0=0.0, t1=V4.SHOTS[sid]['out'][1])
+        o0, o1 = V4.SHOTS[sid]['out']
+        view = dict(sid=sid, cx=cx, cy=cy, z=z, t0=o0, t1=o1)
+        t = t + o0                                        # local time -> shot time
         if self.ex == 'E2':
             return V4.sample(self.src, view, t, W, H), None
         x = np.zeros((H, W, 3), np.float32)
@@ -150,8 +158,8 @@ class Example:
     def e1(self, t):
         # square crop of File 1 x 154..746 -> output: X = cx * 1.824, Y = 420 + cy * 1.824
         sc = SQ / 592.0
-        zt = 1.0 + 0.035 * t / 2.2                      # slow push-in
-        x, region = self.plate('e1', t, 450 / 1050, 0.5, zt)
+        zt = 1.0 + 0.035 * t / self.cfg['dur']          # slow push-in
+        x, region = self.plate(self.cfg['sid'], t, 450 / 1050, 0.5, zt)
         off = self.track(x, (200, SQ_Y0 + 200, 1080, SQ_Y0 + 760))
 
         def P(cx, cy):                                    # crop px -> output px (with push-in about the centre)
@@ -159,7 +167,7 @@ class Example:
             Y = (cy - 296) * sc * zt + SQ_Y0 + SQ / 2 + off[1]
             return X, Y
         cap = 106 * sc * zt
-        beats = [0.00, 0.56, 1.12, 1.67]
+        beats = self.cfg['beats']
         ox, oy = P(282, 302)
         # the badge is the O: rotoscoped ellipse, it lights up on its beat like the medallion
         k_o = appear(t, beats[1], 0.20)
@@ -175,22 +183,22 @@ class Example:
                 bl = max(bl, (1 - k) * 6)
         a = letter_alpha(gs, bl)
         a = np.maximum(a, rim * 0.85 * k_o)               # a thin light rim closes the O around the badge
-        shine = K.sweep(t, 1.85, dur=0.40)
+        shine = K.sweep(t, self.cfg['shine'], dur=0.40)
         return integrate(x, a, occ=None, top=(1.0, 0.99, 0.97), bottom=(0.78, 0.80, 0.82), light=0.45,
                          opacity=0.84, shine=shine), region
 
     # ------------------------------------------------------------ E2
     def e2(self, t):
         # full 9:16 frame, File-1 window x 356..689 (crop of the 592 square from x 226: 130..463)
-        zt = 1.0 + 0.04 * t / 2.4
-        x, region = self.plate('e2', t, 522 / 1050, 0.5, zt)
+        zt = 1.0 + 0.04 * t / self.cfg['dur']
+        x, region = self.plate(self.cfg['sid'], t, 522 / 1050, 0.5, zt)
         s = H / 592.0
 
         def P(cx, cy):                                    # square-crop px (x0 = 226) -> output
             X = (cx + 226 - 522) * s * zt + W / 2
             Y = (cy - 296) * s * zt + H / 2
             return X, Y
-        beats = [0.05, 0.63, 1.25, 1.86]
+        beats = self.cfg['beats']
         person, head = self.masks(x, region)
         cap = 105 * s * zt
         # O: the rose window brightens on its beat and a ring of light closes around it
@@ -223,12 +231,12 @@ class Example:
             ae = cv2.GaussianBlur(ae, (0, 0), 1.6)            # soft edge: light wraps around it
             x = x * (1 - 0.82 * ae[..., None]) + 0.82 * ae[..., None] * np.array([0.10, 0.09, 0.08], np.float32)
         return integrate(x, a, occ=occ, top=(0.95, 0.97, 1.0), bottom=(1.0, 1.0, 1.0), light=0.60,
-                         opacity=0.80, shadow=0.25, glow=0.45, shine=K.sweep(t, 2.0, dur=0.35)), region
+                         opacity=0.80, shadow=0.25, glow=0.45, shine=K.sweep(t, self.cfg['shine'], dur=0.35)), region
 
     # ------------------------------------------------------------ E3
     def e3(self, t):
         sc = SQ / 592.0
-        x, region = self.plate('e3', t, 600 / 1050, 0.5, 1.0)
+        x, region = self.plate(self.cfg['sid'], t, 600 / 1050, 0.5, 1.0)
         person, head = self.masks(x, region)
         # follow the glowing mask: warm bright pixels inside the head area
         b, g_, r = x[..., 0], x[..., 1], x[..., 2]
@@ -244,7 +252,7 @@ class Example:
         self.state['o'] = prev
         ox, oy = prev[0], prev[1] - 30 * sc                # head centre sits a little above the mask glow
         cap = 140 * sc
-        hits = [0.23, 0.60, 0.98, 1.20]
+        hits = self.cfg['beats']
         gs = []
         bl = 0.0
         for ch, cx, t0 in (('L', W / 2 + (100 - 296) * sc, hits[0]), ('V', W / 2 + (455 - 296) * sc, hits[2]),
@@ -264,11 +272,15 @@ class Example:
         glowmap = cv2.GaussianBlur(warm, (0, 0), 12)
         x = x + glowmap[..., None] * np.array([0.25, 0.45, 0.9], np.float32) * (0.4 + 0.8 * K.beat_env(t, hits, 0.18))
         return integrate(x, a, occ=person, top=(0.92, 0.98, 1.0), bottom=(0.70, 0.80, 0.84), light=0.65,
-                         opacity=0.86, shadow=0.20, glow=0.50, shine=K.sweep(t, 1.45, dur=0.40)), region
+                         opacity=0.86, shadow=0.20, glow=0.50, shine=K.sweep(t, self.cfg['shine'], dur=0.40)), region
+
+    def composite(self, t):
+        """local time -> (picture with integrated letters, band region) - used by the full edit"""
+        return getattr(self, self.ex.lower())(t)
 
     def frame(self, t, i):
         x, region = getattr(self, self.ex.lower())(t)
-        d = V4.SHOTS['e' + self.ex[1]]['out'][1]
+        d = self.cfg['dur']
         x = x * min(1.0, K.smooth(t / 0.15)) * (1 - K.smooth((t - (d - 0.25)) / 0.25))
         x *= R.VIGNETTE
         L = np.clip(x.mean(axis=2, keepdims=True), 0, 1)

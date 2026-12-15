@@ -208,5 +208,5 @@ class Tracker:
                 self.off += np.clip(d, -40, 40)
         self.pts = cv2.goodFeaturesToTrack(g, 80, 0.01, 8, mask=m)
         self.prev = g
-        self.sm = 0.6 * self.sm + 0.4 * self.off
+        self.sm = 0.25 * self.sm + 0.75 * self.off
         return self.sm.copy()

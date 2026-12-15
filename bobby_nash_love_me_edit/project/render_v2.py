@@ -302,7 +302,7 @@ class Masker2(R.Masker):
             m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
             prev = self.state.get((cid, k))
             if prev is not None:
-                m = 0.55 * m + 0.45 * prev
+                m = 0.78 * m + 0.22 * prev
             self.state[(cid, k)] = m
             m = cv2.GaussianBlur(m, (0, 0), 1.6)
             res.append(cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR))
