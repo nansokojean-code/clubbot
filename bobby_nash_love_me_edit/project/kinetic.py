@@ -9,7 +9,7 @@ import math, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1080, 1920
+W, H = (1920, 1080) if os.environ.get('LOVEME_FORMAT', 'portrait') == 'landscape' else (1080, 1920)
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '..', 'assets', 'fonts')
 REF = 1000  # reference font size for the glyph cache

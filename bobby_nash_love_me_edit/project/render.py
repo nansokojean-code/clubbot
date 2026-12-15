@@ -17,10 +17,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, '..', 'assets')
 FONTS = os.path.join(ASSETS, 'fonts')
-W, H, FPS = 1080, 1920, 60
+LANDSCAPE = os.environ.get('LOVEME_FORMAT', 'portrait') == 'landscape'
+W, H, FPS = (1920, 1080, 60) if LANDSCAPE else (1080, 1920, 60)
 ACT_X, ACT_W, ACT_H = 116, 1050, 592          # active picture inside the pillarboxed source
-CROP_W = ACT_H * 9 / 16                        # 333 px: full-height 9:16 window
-BAND = 440                                      # pre-cropped band decoded per clip
+CROP_W = min(ACT_W, ACT_H * W / H)             # widest window with the output aspect (9:16: 333 px, 16:9: 1050 px)
+BAND = ACT_W if LANDSCAPE else 440             # pre-cropped band decoded per clip
 
 edl = json.load(open(os.path.join(HERE, 'edl.json')))
 CLIPS = edl['clips']
@@ -143,13 +144,13 @@ class Masker:
         self.state = {}
 
     def __call__(self, cid, x):
-        sm = cv2.resize(np.clip(x, 0, 1), (270, 480), interpolation=cv2.INTER_AREA)
+        sm = cv2.resize(np.clip(x, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA)
         sm = np.clip(sm, 0, 1) ** 0.5
         rgb = np.ascontiguousarray((sm[..., ::-1] * 255).astype(np.uint8))
         im = self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=rgb)
         a = np.squeeze(self.single.segment(im).confidence_masks[0].numpy_view()).astype(np.float32)
         b = 1 - np.squeeze(self.multi.segment(im).confidence_masks[0].numpy_view()).astype(np.float32)
-        m = cv2.resize(np.maximum(a, b), (270, 480))
+        m = cv2.resize(np.maximum(a, b), (W // 4, H // 4))
         m = np.clip((m - 0.35) / 0.4, 0, 1)
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
         prev = self.state.get(cid)
@@ -331,7 +332,8 @@ class Renderer:
         cy = c['cy']
         if isinstance(cy, list):
             cy = cy[0] + (cy[1] - cy[0]) * smooth(u)
-        w, h = CROP_W / z, ACT_H / z
+        w = CROP_W / z
+        h = w * H / W
         cxp = c['cx'] * ACT_W + ACT_X - c['bx0']
         cxp = min(max(cxp, w / 2), BAND - w / 2)
         cyp = min(max(cy * ACT_H, h / 2), ACT_H - h / 2)
