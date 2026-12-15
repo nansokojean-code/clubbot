@@ -50,6 +50,7 @@ PAUSES = [
 ]
 SONG_END = 28.40
 OP = 0.40                      # opacity of LOVE ME
+OCCLUSION = 0.62               # people hide the letters only partly: the letters still shine faintly through a head
 
 
 def timeline():
@@ -113,6 +114,17 @@ CAP1 = K.cap_height(F, 100) / 100
 WL1 = {w: text_width(w, 100) / 100 for w in ('LOVE ME', 'LOVE', 'ME')}
 
 
+def phrase_window(l, e):
+    """(fade start, fade end) of a phrase: it is gone before the next phrase's LOVE comes in
+    (back-to-back phrases cross over quickly instead of two LOVE MEs standing on top of each other)"""
+    fe = e + phrase_fade_end(e)
+    later = [p[0] for p in PHRASES if p[0] > l + 1e-6]
+    if later and later[0] - 0.04 < fe:
+        fe = later[0] - 0.04
+        return min(e, fe - 0.12), fe
+    return e, fe
+
+
 def phrase_fade_end(end):
     nxt = [p['at'] for p in PAUSES if p['at'] >= end - 1e-6]
     return min(0.40, (nxt[0] - end) if nxt else 0.40)
@@ -137,11 +149,11 @@ def sung(t, ctx):
     front = np.zeros((H, W), np.float32)
     y0, y1 = region_box(ctx['region'])
     for (l, m, e, lay) in PHRASES:
-        fo = phrase_fade_end(e)
-        if t < l - 0.08 or t > e + fo:
+        fs, fe = phrase_window(l, e)
+        if t < l - 0.08 or t > fe:
             continue
-        out = 1 - K.smooth((t - e) / max(fo, 1e-3)) if t > e else 1.0
-        u = (t - l) / max(0.5, e - l + fo)
+        out = 1 - K.smooth((t - fs) / max(fe - fs, 1e-3)) if t > fs else 1.0
+        u = (t - l) / max(0.5, fe - l)
         drift = 1 + 0.03 * K.smooth(u)                     # very slow settle, no jumps
         rows = place(lay, y0, y1)
         if lay == 'line':
@@ -179,6 +191,7 @@ def stable_composite(x, back, front, mask, tint, **kw):
         _occ['prev'] = m
         mask = m
     kw.setdefault('glow', 0.28)
+    kw.setdefault('occlusion', OCCLUSION)
     return _orig_composite(x, back, front, mask, tint, **kw)
 
 

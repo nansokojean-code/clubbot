@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--source', required=True)
 ap.add_argument('--soundtrack', required=True)
 ap.add_argument('--out', required=True)
+ap.add_argument('--nomusic', action='store_true', help='only the original lines, no song')
 a = ap.parse_args()
 
 
@@ -25,10 +26,11 @@ def mvol(s0):
             f"if(lt(t+{s0},22.2),1.0,0.85)))")
 
 
+LUFS = -16 if a.nomusic else -14
 fc, mix = [], []
 for n, (kind, o0, o1, ref) in enumerate(TL):
     ms = int(round(o0 * 1000))
-    if kind == 'song':
+    if kind == 'song' and not a.nomusic:
         s0 = ref
         s1 = min(MUSIC_END, ref + (o1 - o0))
         if s1 <= s0:
@@ -46,7 +48,7 @@ for n, (kind, o0, o1, ref) in enumerate(TL):
                   f"volume=0.42,apad=whole_dur=3,afade=t=in:d=0.25,afade=t=out:st=0.4:d=1.6,"
                   f"adelay={ts}|{ts},apad=whole_dur={TOTAL}[r{n}]")
         mix.append(f'[r{n}]')
-    else:
+    elif kind == 'gap':
         p = PAUSES[ref]
         d = p['dur']
         fc.append(f"[0:a]aresample=48000,atrim={p['src']}:{p['src'] + d},asetpts=PTS-STARTPTS,highpass=f=80,"
@@ -58,12 +60,12 @@ fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=longest,at
 graph = ';'.join(fc)
 base = ['ffmpeg', '-v', 'error', '-y', '-i', a.source, '-i', a.soundtrack]
 r = subprocess.run([x if x != 'error' else 'info' for x in base] + ['-filter_complex',
-                   graph + ';[pre]loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json[o]', '-map', '[o]', '-f', 'null', '-'],
+                   graph + f';[pre]loudnorm=I={LUFS}:TP=-1.5:LRA=11:print_format=json[o]', '-map', '[o]', '-f', 'null', '-'],
                    capture_output=True, text=True)
 if r.returncode:
     raise SystemExit(r.stderr[-2000:])
 js = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', r.stderr, re.S).group(0))
-ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
+ln = (f"loudnorm=I={LUFS}:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
       f"measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
 subprocess.run(base + ['-filter_complex', graph + f';[pre]{ln},aresample=48000[o]', '-map', '[o]',
                        '-ar', '48000', '-c:a', 'pcm_s24le', a.out], check=True)
